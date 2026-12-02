@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수원대학교 기획처 · 정부 사업 공고 정리·공유기</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --suwon-navy: #0f294d;
+      --suwon-blue: #1d4ed8;
+      --suwon-gold: #d4a63a;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --bad-bg: #fee2e2;
+      --bad-text: #b91c1c;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --info-bg: #dbeafe;
+      --info-text: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 72px;
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-banner {
+      background: linear-gradient(120deg, #0b1f3a 0%, #0f294d 55%, #1a4378 100%);
+      color: #ffffff;
+      padding: 26px 24px;
+      border-bottom: 3px solid var(--suwon-gold);
+      box-shadow: 0 4px 20px rgba(15, 41, 77, 0.14);
+      margin-bottom: 28px;
+    }
+
+    .banner-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .banner-text .univ-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: #fcd34d;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .banner-text h1 {
+      margin: 0 0 4px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .banner-text p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--suwon-navy);
+      letter-spacing: -0.01em;
+    }
+
+    .guide-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .field-selector-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .field-selector-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--suwon-navy);
+      margin-bottom: 10px;
+    }
+
+    .field-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--suwon-blue);
+      color: var(--suwon-blue);
+    }
+
+    .chip-btn.active {
+      background: var(--suwon-navy);
+      color: #ffffff;
+      border-color: var(--suwon-navy);
+      box-shadow: 0 2px 4px rgba(0, 56, 118, 0.2);
+    }
+
+    .custom-field-input {
+      padding: 7px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      width: 210px;
+    }
+
+    .custom-field-input:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--suwon-blue);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 210px;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--suwon-blue);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--suwon-navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--suwon-blue);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    .btn-excel {
+      background-color: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-excel:hover {
+      background-color: #166534;
+    }
+
+    .alert {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+
+    .alert-error {
+      background-color: var(--bad-bg);
+      color: var(--bad-text);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-excluded {
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #64748b;
+    }
+
+    .loading-box {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background-color: #eff6ff;
+      color: var(--suwon-navy);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .results-section {
+      display: none;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      min-width: 1320px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 12px 11px;
+      text-align: left;
+      vertical-align: top;
+      word-break: keep-all;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--suwon-navy);
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    td.center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* 사업명·추천이유·주의사항 열을 가로로 넓게 확보 */
+    .col-project {
+      min-width: 280px;
+      max-width: 380px;
+      line-height: 1.5;
+    }
+
+    .col-reason {
+      min-width: 210px;
+    }
+
+    .col-cautions {
+      min-width: 220px;
+    }
+
+    .col-schedule {
+      min-width: 175px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-ok { background-color: var(--ok-bg); color: var(--ok-text); }
+    .badge-bad { background-color: var(--bad-bg); color: var(--bad-text); }
+    .badge-warn { background-color: var(--warn-bg); color: var(--warn-text); }
+    .badge-info { background-color: var(--info-bg); color: var(--info-text); }
+    .badge-field { background-color: #e0e7ff; color: #3730a3; }
+
+    .check-needed {
+      display: inline-block;
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.83rem;
+    }
+
+    .link-btn {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background-color: #eff6ff;
+      color: var(--suwon-blue);
+      border: 1px solid #bfdbfe;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+    }
+
+    .link-btn:hover {
+      background-color: #dbeafe;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .checklist-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 17px;
+      background-color: #f8fafc;
+    }
+
+    .checklist-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--suwon-navy);
+    }
+
+    .checklist-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .checklist-card li {
+      margin-bottom: 6px;
+    }
+
+    .announcement-box {
+      min-height: 260px;
+      background-color: #f8fafc;
+      font-size: 0.91rem;
+    }
+
+    .copy-feedback {
+      font-size: 0.88rem;
+      color: #15803d;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    .dept-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="banner-inner">
+      <!-- 수원대학교 기획처 공식 스타일 엠블럼 배지 -->
+      <div style="background:#ffffff;color:#003876;padding:10px 16px;border-radius:10px;border:2px solid #c59b27;text-align:center;line-height:1.2;box-shadow:0 2px 6px rgba(0,0,0,0.2);">
+        <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.12em;color:#005bac;">USW</div>
+        <div style="font-size:1.05rem;font-weight:900;">수원대학교</div>
+      </div>
+      <div class="banner-text">
+        <div class="univ-label">THE UNIVERSITY OF SUWON · OFFICE OF PLANNING</div>
+        <h1>수원대학교 기획처 · 정부 사업 공고 정리·공유기</h1>
+        <p>수도권 4년제 사립대 기준으로 자격요건·일정·추천 주관부서를 자동 판별하고, 선택한 관심 분야에 맞춰 정리해 드립니다.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="errorBox" class="alert alert-error"></div>
+
+    <div id="loadingBox" class="loading-box">
+      <span>AI가 수원대 기준 자격요건·일정·관련 분야·주관부서를 분석하고 있습니다... 잠시만 기다려 주세요.</span>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">1. 관련 분야 선택 및 공고문 입력</h2>
+      </div>
+
+      <div class="field-selector-box">
+        <div class="field-selector-title">원하는 관련 분야를 선택하세요 (복수 선택 가능)</div>
+        <div class="field-chips" id="fieldChips">
+          <button type="button" class="chip-btn active" data-field="전체" onclick="toggleField(this)">전체 보기</button>
+          <button type="button" class="chip-btn" data-field="과학·기술(R&D)" onclick="toggleField(this)">과학·기술(R&D)</button>
+          <button type="button" class="chip-btn" data-field="AI·디지털·SW" onclick="toggleField(this)">AI·디지털·SW</button>
+          <button type="button" class="chip-btn" data-field="반도체·첨단산업" onclick="toggleField(this)">반도체·첨단산업</button>
+          <button type="button" class="chip-btn" data-field="교육·인문사회" onclick="toggleField(this)">교육·인문사회</button>
+          <button type="button" class="chip-btn" data-field="바이오·헬스" onclick="toggleField(this)">바이오·헬스</button>
+          <button type="button" class="chip-btn" data-field="환경·탄소중립" onclick="toggleField(this)">환경·탄소중립</button>
+          <input
+            type="text"
+            id="customFieldInput"
+            class="custom-field-input"
+            placeholder="직접 입력 (예: 국방, 로봇)"
+          />
+        </div>
+      </div>
+
+      <p class="guide-text">
+        여러 개의 공고문을 한 번에 붙여 넣으실 때는 공고문 사이에 <strong>---</strong>(하이픈 3개)를 넣어 구분해 주세요.
+      </p>
+      <textarea
+        id="noticesInput"
+        placeholder="여기에 정부·지자체 사업 공고문 여러 개를 붙여 넣으세요.&#10;&#10;[공고 1 내용...]&#10;---&#10;[공고 2 내용...]"
+      ></textarea>
+      <div class="btn-row">
+        <button id="analyzeBtn" class="btn-primary" onclick="analyzeNotices()">공고 정리하기</button>
+        <button class="btn-secondary" onclick="clearAll()">입력 지우기</button>
+      </div>
+    </section>
+
+    <div id="excludedBox" class="alert alert-excluded"></div>
+
+    <div id="resultsSection" class="results-section">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. 기획처 검토 대상 공고 표</h2>
+            <span id="summaryText" class="guide-text"></span>
+          </div>
+          <button class="btn-excel" onclick="downloadExcel()">엑셀 다운로드 (.xlsx)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>관련 분야</th>
+                <th class="col-project">사업명</th>
+                <th>자격 충족 여부</th>
+                <th>신청 마감일</th>
+                <th>D-day</th>
+                <th>주관 부서(추천)</th>
+                <th>협조 부서</th>
+                <th class="col-reason">추천 이유 한 줄</th>
+                <th>주관 부처</th>
+                <th>연구비</th>
+                <th class="col-schedule">일정 (공고/발표/시작)</th>
+                <th class="col-cautions">주의사항</th>
+                <th>공고 링크</th>
+                <th>계획안·예산안</th>
+              </tr>
+            </thead>
+            <tbody id="noticesTableBody"></tbody>
+          </table>
+        </div>
+        <p class="dept-note">※ 주관 부서는 AI 추천안이며, 최종 주관 부서 결정은 기획처가 합니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">3. 사업별 5대 자격요건 체크리스트 (수원대 기준)</h2>
+        </div>
+        <div id="checklistContainer" class="checklist-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">4. 교내 부서·학과 안내 문구</h2>
+            <p class="guide-text" style="margin: 4px 0 0;">
+              신청 마감일, 추천 부서, 주의사항, 공고 링크가 반영된 초안입니다. 하단 [교내 행정 안내] 칸만 채워서 발송하세요.
+            </p>
+          </div>
+          <div>
+            <button class="btn-primary" onclick="copyAnnouncement()">안내 문구 복사</button>
+            <span id="copyFeedback" class="copy-feedback"></span>
+          </div>
+        </div>
+        <textarea id="announcementOutput" class="announcement-box" readonly></textarea>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">5. 타 대학 우수 사례 및 벤치마킹 찾기</h2>
+            <p class="guide-text" style="margin: 4px 0 0;">
+              다른 대학이 이미 이 사업을 어떻게 수행하고 있는지 클릭 한 번으로 실제 선정 사례·성과 기사·국가R&amp;D 과제를 찾아볼 수 있습니다.
+            </p>
+          </div>
+        </div>
+        <div id="benchmarkContainer" class="checklist-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let latestNotices = [];
+
+    function toggleField(btn) {
+      const field = btn.dataset.field;
+      const allBtns = document.querySelectorAll("#fieldChips .chip-btn");
+
+      if (field === "전체") {
+        allBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("customFieldInput").value = "";
+        return;
+      }
+
+      document.querySelector('#fieldChips .chip-btn[data-field="전체"]').classList.remove("active");
+      btn.classList.toggle("active");
+
+      const anyActive = Array.from(allBtns).some((b) => b.classList.contains("active"));
+      if (!anyActive && !document.getElementById("customFieldInput").value.trim()) {
+        document.querySelector('#fieldChips .chip-btn[data-field="전체"]').classList.add("active");
+      }
+    }
+
+    function getSelectedFields() {
+      const activeBtns = Array.from(document.querySelectorAll("#fieldChips .chip-btn.active"));
+      const fields = activeBtns.map((b) => b.dataset.field).filter((f) => f !== "전체");
+      const custom = document.getElementById("customFieldInput").value.trim();
+      if (custom) {
+        fields.push(custom);
+      }
+      return fields.length > 0 ? fields : ["전체"];
+    }
+
+    function showError(message) {
+      const box = document.getElementById("errorBox");
+      box.textContent = message;
+      box.style.display = "block";
+    }
+
+    function hideError() {
+      const box = document.getElementById("errorBox");
+      box.style.display = "none";
+      box.textContent = "";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
+    }
+
+    function formatCellText(text) {
+      const safe = escapeHtml(text || "[확인 필요]");
+      return safe.replaceAll("[확인 필요]", '<span class="check-needed">[확인 필요]</span>');
+    }
+
+    function renderEligibilityBadge(summary) {
+      if (summary === "충족") {
+        return '<span class="badge badge-ok">충족</span>';
+      }
+      if (summary === "미충족") {
+        return '<span class="badge badge-bad">미충족</span>';
+      }
+      return `<span class="badge badge-warn">${escapeHtml(summary)}</span>`;
+    }
+
+    function renderStageBadge(stage) {
+      if (stage === "사전안내" || stage === "공고 전") {
+        return `<span class="badge badge-warn">${escapeHtml(stage)}</span>`;
+      }
+      return `<span class="badge badge-info">${escapeHtml(stage || "정식공고")}</span>`;
+    }
+
+    async function analyzeNotices() {
+      hideError();
+      const excludedBox = document.getElementById("excludedBox");
+      excludedBox.style.display = "none";
+
+      const input = document.getElementById("noticesInput").value.trim();
+      if (!input) {
+        showError("공고문 내용이 비어 있습니다. 정리할 공고문을 먼저 붙여 넣어 주세요.");
+        return;
+      }
+
+      const selectedFields = getSelectedFields();
+      const btn = document.getElementById("analyzeBtn");
+      const loadingBox = document.getElementById("loadingBox");
+      btn.disabled = true;
+      loadingBox.style.display = "flex";
+
+      try {
+        const res = await fetch("/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ notices_text: input, selected_fields: selectedFields }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.error || "처리 중 오류가 발생했습니다.");
+          return;
+        }
+
+        latestNotices = data.notices || [];
+        const excluded = data.excluded || [];
+
+        if (excluded.length > 0) {
+          const itemsHtml = excluded
+            .map((e) => `<li><strong>${escapeHtml(e.project_name)}</strong>: ${escapeHtml(e.reason)}</li>`)
+            .join("");
+          excludedBox.innerHTML =
+            `<strong>목록에서 자동 제외된 공고 (${excluded.length}건):</strong><ul style="margin:6px 0 0; padding-left:20px;">${itemsHtml}</ul>`;
+          excludedBox.style.display = "block";
+        }
+
+        if (latestNotices.length > 0) {
+          renderTable(latestNotices);
+          renderChecklists(latestNotices);
+          renderBenchmarks(latestNotices);
+          document.getElementById("announcementOutput").value = data.announcement || "";
+          document.getElementById("resultsSection").style.display = "block";
+        } else {
+          document.getElementById("resultsSection").style.display = "none";
+        }
+        document.getElementById("copyFeedback").textContent = "";
+      } catch (err) {
+        showError("서버와 연결할 수 없습니다. 프로그램이 실행 중인지 확인해 주세요.");
+      } finally {
+        btn.disabled = false;
+        loadingBox.style.display = "none";
+      }
+    }
+
+    function renderTable(notices) {
+      const tbody = document.getElementById("noticesTableBody");
+      tbody.innerHTML = "";
+
+      notices.forEach((n, idx) => {
+        const scheduleHtml =
+          `공고: ${formatCellText(n.announce_date)}<br>` +
+          `발표: ${formatCellText(n.selection_date)}<br>` +
+          `시작: ${formatCellText(n.start_date)}`;
+
+        const rawUrl = (n.notice_url || "").trim();
+        let linkHtml = "";
+        if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
+          linkHtml = `<a class="link-btn" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">공고 보기 ↗</a>`;
+        } else {
+          const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(n.project_name || "")}`;
+          linkHtml = `<a class="link-btn" href="${searchUrl}" target="_blank" rel="noopener noreferrer" style="color:#475569;background:#f8fafc;border-color:#cbd5e1;">검색 찾기 ↗</a>`;
+        }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="center">${renderStageBadge(n.notice_stage)}</td>
+          <td class="center"><span class="badge badge-field">${escapeHtml(n.field_category || "기타")}</span></td>
+          <td class="col-project"><strong>${formatCellText(n.project_name)}</strong></td>
+          <td class="center">${renderEligibilityBadge(n.eligibility_summary)}</td>
+          <td>${formatCellText(n.deadline_raw)}</td>
+          <td class="center"><strong>${formatCellText(n.dday)}</strong></td>
+          <td class="center"><strong>${escapeHtml(n.recommended_dept)}</strong></td>
+          <td class="center">${formatCellText(n.coop_dept)}</td>
+          <td class="col-reason">${formatCellText(n.recommend_reason)}</td>
+          <td>${formatCellText(n.ministry)}</td>
+          <td>${formatCellText(n.funding)}</td>
+          <td class="col-schedule">${scheduleHtml}</td>
+          <td class="col-cautions">${formatCellText(n.cautions)}</td>
+          <td class="center">${linkHtml}</td>
+          <td class="center">
+            <button type="button" class="link-btn" style="cursor:pointer;margin-bottom:4px;" onclick="downloadNoticeDoc('/download-plan', ${idx}, '계획안.doc', this)">계획안(.doc)</button><br>
+            <button type="button" class="link-btn" style="cursor:pointer;color:#15803d;background:#f0fdf4;border-color:#bbf7d0;" onclick="downloadNoticeDoc('/download-budget', ${idx}, '예산안.xlsx', this)">예산안(.xlsx)</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("summaryText").textContent = `기획처 검토 대상 총 ${notices.length}건`;
+    }
+
+    function renderChecklists(notices) {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+
+      const labels = [
+        ["univ_condition", "1. 대학 조건"],
+        ["dept_staff_condition", "2. 학과·인력 조건"],
+        ["external_coop_condition", "3. 외부 협력 조건"],
+        ["matching_fund_condition", "4. 돈(매칭) 조건"],
+        ["document_condition", "5. 서류 조건"],
+      ];
+
+      notices.forEach((n, idx) => {
+        const chk = n.checklist || {};
+        const listItems = labels
+          .map(([key, title]) => {
+            const item = chk[key] || { status: "[확인 필요]", detail: "[확인 필요]" };
+            const badge = renderEligibilityBadge(item.status);
+            return `<li><strong>${title}:</strong> ${badge} — ${formatCellText(item.detail)}</li>`;
+          })
+          .join("");
+
+        const card = document.createElement("div");
+        card.className = "checklist-card";
+        card.innerHTML = `
+          <h3>${idx + 1}. ${escapeHtml(n.project_name)}</h3>
+          <ul>${listItems}</ul>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderBenchmarks(notices) {
+      const container = document.getElementById("benchmarkContainer");
+      container.innerHTML = "";
+
+      notices.forEach((n, idx) => {
+        const name = n.project_name || "";
+        const shortKeyword = name.replace(/202\d년(도)?/g, "").trim();
+        const googleCaseUrl = `https://www.google.com/search?q=${encodeURIComponent('"' + shortKeyword + '" 대학 선정 우수사례')}`;
+        const naverNewsUrl = `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(shortKeyword + " 대학 선정 성과")}`;
+        const ntisUrl = `https://www.ntis.go.kr/ThSearchTotalList.do?searchWord=${encodeURIComponent(shortKeyword)}`;
+
+        const card = document.createElement("div");
+        card.className = "checklist-card";
+        card.innerHTML = `
+          <h3>${idx + 1}. ${escapeHtml(name)}</h3>
+          <p style="font-size:0.86rem;color:#475569;margin:0 0 10px;">
+            주관: <strong>${escapeHtml(n.ministry)}</strong> · 추천 부서: <strong>${escapeHtml(n.recommended_dept)}</strong>
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="link-btn" href="${googleCaseUrl}" target="_blank" rel="noopener noreferrer">타 대학 선정·우수사례 (Google) ↗</a>
+            <a class="link-btn" href="${naverNewsUrl}" target="_blank" rel="noopener noreferrer" style="color:#15803d;background:#f0fdf4;border-color:#bbf7d0;">대학 성과 기사 (Naver) ↗</a>
+            <a class="link-btn" href="${ntisUrl}" target="_blank" rel="noopener noreferrer" style="color:#7c2d12;background:#fff7ed;border-color:#fed7aa;">국가R&amp;D 과제 검색 (NTIS) ↗</a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function downloadNoticeDoc(endpoint, idx, suffix, btnEl) {
+      hideError();
+      const notice = latestNotices[idx];
+      if (!notice) return;
+
+      const origText = btnEl ? btnEl.textContent : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = endpoint.includes("plan") ? "AI 작성 중..." : "생성 중...";
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ notice }),
+        });
+        if (!res.ok) {
+          const errData = await res.json();
+          showError(errData.error || "문서 다운로드 중 오류가 발생했습니다.");
+          return;
+        }
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `수원대_${(notice.project_name || "사업").slice(0, 15)}_${suffix}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+      } catch (err) {
+        showError("문서를 내려받는 중 문제가 발생했습니다.");
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+        }
+      }
+    }
+
+    async function downloadExcel() {
+      hideError();
+      if (!latestNotices.length) {
+        showError("엑셀로 저장할 결과가 없습니다.");
+        return;
+      }
+
+      try {
+        const res = await fetch("/download-excel", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ notices: latestNotices }),
+        });
+
+        if (!res.ok) {
+          const errData = await res.json();
+          showError(errData.error || "엑셀 다운로드 중 오류가 발생했습니다.");
+          return;
+        }
+
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "수원대_정부사업_공고정리.xlsx";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+      } catch (err) {
+        showError("엑셀 파일을 내려받는 중 문제가 발생했습니다.");
+      }
+    }
+
+    async function copyAnnouncement() {
+      const text = document.getElementById("announcementOutput").value;
+      const feedback = document.getElementById("copyFeedback");
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent = "복사되었습니다!";
+        setTimeout(() => {
+          feedback.textContent = "";
+        }, 2500);
+      } catch (err) {
+        const box = document.getElementById("announcementOutput");
+        box.select();
+        document.execCommand("copy");
+        feedback.textContent = "복사되었습니다!";
+      }
+    }
+
+    function clearAll() {
+      document.getElementById("noticesInput").value = "";
+      document.getElementById("resultsSection").style.display = "none";
+      document.getElementById("excludedBox").style.display = "none";
+      document.getElementById("noticesTableBody").innerHTML = "";
+      document.getElementById("checklistContainer").innerHTML = "";
+      document.getElementById("announcementOutput").value = "";
+      latestNotices = [];
+      hideError();
+    }
+  </script>
+</body>
+</html>
